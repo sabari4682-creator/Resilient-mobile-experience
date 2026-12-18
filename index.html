@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2563eb">
+  <title>Offline-First Task Manager</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div>
+        <p class="eyebrow">OFFLINE-FIRST DEMO</p>
+        <h1>My Task Manager</h1>
+        <p class="subtitle">Save tasks offline. Sync them when you're back online.</p>
+      </div>
+      <span id="connection" class="status">Checking connection…</span>
+    </header>
+
+    <section class="card">
+      <h2>Add a task</h2>
+      <form id="task-form">
+        <input id="task-input" type="text" placeholder="What do you need to do?" maxlength="120" required>
+        <button type="submit">Add task</button>
+      </form>
+      <p class="hint">Tasks are stored on this device using IndexedDB.</p>
+    </section>
+
+    <section class="card">
+      <div class="section-heading">
+        <h2>Your tasks</h2>
+        <button id="notify-button" class="secondary" type="button">Enable notifications</button>
+      </div>
+      <ul id="task-list" class="task-list"></ul>
+      <p id="empty-state" class="empty">No tasks yet. Add one above.</p>
+    </section>
+
+    <section class="card sync-card">
+      <div>
+        <h2>Synchronization</h2>
+        <p id="sync-message">Pending changes will sync when connectivity returns.</p>
+      </div>
+      <button id="sync-button" class="secondary" type="button">Sync now</button>
+    </section>
+    <footer>Demo project · IndexedDB · Service Worker · Notifications · Background Sync</footer>
+  </main>
+  <script src="db.js"></script>
+  <script src="sync.js"></script>
+  <script src="notification.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
